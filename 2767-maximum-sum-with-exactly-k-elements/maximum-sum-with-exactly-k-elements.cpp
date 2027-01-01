@@ -1,18 +1,26 @@
 class Solution {
 public:
     int maximizeSum(vector<int>& nums, int k) {
-
-        sort(nums.begin(),nums.end());
-
+        
         int n =nums.size();
 
-        int y=nums[n-1];
+        int u=nums[0];
+
+        for(int i=0;i<n;i++){
+            if(u<nums[i]){
+                u=nums[i];
+            }
+        }
+
+       
+
+      
         int sum=0;
 
 
         for(int i=0;i<k;i++){
-            sum+=y;
-            y++;
+            sum+=u;
+            u++;
 
         }
         return sum;
